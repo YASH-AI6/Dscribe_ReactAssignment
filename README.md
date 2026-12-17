@@ -4,7 +4,7 @@ A payment gateway UI built with React and TypeScript. It simulates the full paym
 
 > **Demo mode:** no real money is charged, and card details never leave the browser.
 
-**Live Demo:** (deploy ke baad)
+**Live Demo:** [dscribe-react-assignment.vercel.app](https://dscribe-react-assignment.vercel.app/)
 
 ---
 
@@ -80,6 +80,50 @@ Other behaviour:
 - **Offline at submit:** a notice appears and no attempt is used.
 - **Connection lost mid-request:** shown as a connection problem, not as a decline.
 - **Refresh during processing:** that history entry is marked as timed out on reload, because we can't know what the bank did.
+
+### How each outcome is decided and shown
+
+**1. The gateway picks an outcome** (`services/mockGateway.ts`). `mockGateway(payload, signal)` draws one random number `roll` between 0 and 1 and sets a timer:
+
+| `roll` | Result | Timer |
+| --- | --- | --- |
+| `< 0.60` | `{ status: 'success' }` | 2 s |
+| `0.60` to `< 0.85` | `{ status: 'failed', reason }`, with a random reason from `FAILURE_REASONS` | 2 s |
+| `>= 0.85` | Would succeed, but too late | 8 s |
+
+If the `AbortSignal` fires first, the gateway clears its timer and rejects with an `AbortError`, the same way `fetch` does.
+
+**2. The frontend sets a deadline** (`services/paymentApi.ts`). `sendPayment` creates an `AbortController` and aborts it with its own reason:
+
+- `'timeout'` after 6 s (`PAYMENT_TIMEOUT_MS`), so the 8 s slow response always loses;
+- `'offline'` if the browser fires an `offline` event during the request.
+
+It then maps every result to one typed `PaymentOutcome` and **never throws**:
+
+| What happened | `PaymentOutcome` |
+| --- | --- |
+| Gateway answered success | `{ kind: 'success' }` |
+| Gateway answered failed | `{ kind: 'failed', reason }` (a bank decline) |
+| Aborted with `'timeout'` | `{ kind: 'timeout', message }` |
+| Aborted with `'offline'` | `{ kind: 'network', message }` (connection problem) |
+| Any other error | `{ kind: 'network', message: 'Something went wrong…' }` (the raw error is never shown) |
+
+**3. The store records it** (`store/paymentSlice.ts`). The `submitPayment` thunk dispatches `attemptSettled({ outcome })`. The reducer sets:
+
+- `status: 'success'` for `success`;
+- `status: 'failed'` with `failureKind: 'gateway'` for `failed`;
+- `status: 'failed'` with `failureKind: 'network'` for `network`;
+- `status: 'timeout'` for `timeout`.
+
+`historySlice` handles the same action and updates the same history entry.
+
+**4. The UI shows it** (`components/status/StatusScreen.tsx`). `StatusScreen` switches on `status`:
+
+- `SuccessView`: a green tick that draws itself.
+- `FailedView`: a red cross. It reads `failureKind` to choose its words: "Payment failed — The bank declined this payment: *reason*" for `gateway`, or "Connection problem" for `network`.
+- `TimeoutView`: a clock icon and the timeout message.
+
+Failed and Timeout both show **Retry** while `attempt < 3` (`selectCanRetry`). Focus moves to the result heading, and a `role="status"` live region announces it.
 
 ## Architecture
 
@@ -184,12 +228,8 @@ npm test
 - History is stored per browser and is not synced across devices.
 - Transaction IDs are generated on the client. A real system would have the server issue or confirm them, so that retries are idempotent end to end.
 
-## Not done yet
-
-- The live demo link will be added after the first Vercel deployment.
-- Scroll and pointer motion (the hero card spin and the card tilt) is checked by hand in a browser, not by automated tests.
-- There are no real-browser end-to-end tests (Playwright or Cypress). Flows are tested with React Testing Library in jsdom.
-
 ## Deployment
 
-Deploy on Vercel from the `main` branch: framework preset **Vite**, build command `npm run build`, output directory `dist`. No environment variables are needed. After that, every push to `main` triggers a new deployment.
+Live at **https://dscribe-react-assignment.vercel.app/**.
+
+The app is deployed on Vercel from the `main` branch: framework preset **Vite**, build command `npm run build`, output directory `dist`. No environment variables are needed. Every push to `main` triggers a new deployment.
