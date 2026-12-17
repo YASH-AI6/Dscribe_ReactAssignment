@@ -1,7 +1,4 @@
-import PaymentForm from './components/payment/PaymentForm';
-
-// Payment submission is wired to the gateway in step 4; until then the form only validates.
-const handleSubmit = () => undefined;
+import Checkout from './components/payment/Checkout';
 
 export default function App() {
   return (
@@ -18,7 +15,7 @@ export default function App() {
           Checkout
         </h2>
       </header>
-      <PaymentForm onSubmit={handleSubmit} />
+      <Checkout />
     </main>
   );
 }

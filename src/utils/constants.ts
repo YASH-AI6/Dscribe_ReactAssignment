@@ -14,3 +14,6 @@ export const MONTHS_IN_YEAR = 12;
 export const CENTURY = 2000;
 
 export const LAST4_LENGTH = 4;
+
+/** After this long in "processing" we reassure the user that we're still working. */
+export const SLOW_NOTICE_DELAY_MS = 3_000;

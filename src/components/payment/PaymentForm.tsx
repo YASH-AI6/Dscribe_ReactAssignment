@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { PaymentFormValues } from '../../types/payment';
 import { FIELD_IDS, usePaymentForm } from '../../hooks/usePaymentForm';
 import { getCardRule } from '../../utils/cardType';
@@ -14,6 +15,10 @@ import TestCards from './TestCards';
 
 interface PaymentFormProps {
   onSubmit: (values: PaymentFormValues) => void;
+  /** A problem that stopped the payment from starting, e.g. being offline. */
+  notice?: string | null;
+  /** When present (processing or a result), it replaces the form and locks the test cards. */
+  resultPanel?: ReactNode;
 }
 
 function LockIcon() {
@@ -28,7 +33,7 @@ function LockIcon() {
   );
 }
 
-export default function PaymentForm({ onSubmit }: PaymentFormProps) {
+export default function PaymentForm({ onSubmit, notice, resultPanel }: PaymentFormProps) {
   const form = usePaymentForm({ onValidSubmit: onSubmit });
   const { values, errors, cardType } = form;
 
@@ -48,9 +53,12 @@ export default function PaymentForm({ onSubmit }: PaymentFormProps) {
           cvvLength={getCardRule(cardType).cvvLength}
           flipped={form.isCvvFocused}
         />
-        <TestCards onUse={form.fillTestCard} />
+        <TestCards onUse={form.fillTestCard} disabled={Boolean(resultPanel)} />
       </aside>
 
+      {resultPanel ? (
+        <div className="lg:order-1">{resultPanel}</div>
+      ) : (
       <form
         noValidate
         onSubmit={form.handleSubmit}
@@ -115,6 +123,12 @@ export default function PaymentForm({ onSubmit }: PaymentFormProps) {
           />
         </div>
 
+        {notice && (
+          <p role="alert" className="mt-6 rounded-control border border-warning/30 bg-warning/10 p-3 text-sm font-medium text-warning">
+            {notice}
+          </p>
+        )}
+
         <Button type="submit" fullWidth disabled={!form.isValid} className="mt-8 text-base">
           <LockIcon />
           {payLabel}
@@ -123,6 +137,7 @@ export default function PaymentForm({ onSubmit }: PaymentFormProps) {
           Demo mode, no real money is charged. Card details never leave this browser.
         </p>
       </form>
+      )}
     </div>
   );
 }

@@ -28,7 +28,7 @@ export interface PaymentState {
   summary: PaymentSummary | null;
   createdAt: string | null;
   updatedAt: string | null;
-  /** Gateway decline vs. connection problem — the UI words them differently. */
+  /** Gateway decline vs. connection problem â€” the UI words them differently. */
   failureKind: FailureKind | null;
   failureMessage: string | null;
   /** Shown on the form when we refuse to start because the device is offline. */
@@ -101,9 +101,6 @@ const paymentSlice = createSlice({
     blockedOffline(state) {
       state.offlineNotice = MESSAGES.offline;
     },
-    dismissOfflineNotice(state) {
-      state.offlineNotice = null;
-    },
     /** "New payment": forget the old transaction so the next submit gets a fresh ID. */
     paymentReset() {
       return initialState;
@@ -111,7 +108,7 @@ const paymentSlice = createSlice({
   },
 });
 
-export const { attemptStarted, attemptSettled, blockedOffline, dismissOfflineNotice, paymentReset } =
+export const { attemptStarted, attemptSettled, blockedOffline, paymentReset } =
   paymentSlice.actions;
 export default paymentSlice.reducer;
 
@@ -143,7 +140,7 @@ export type SubmitMode = 'new' | 'retry';
 
 /**
  * Runs one payment attempt. The card values arrive as an argument and are never
- * put in the store — only the safe summary is.
+ * put in the store â€” only the safe summary is.
  *
  * Guards: nothing happens while a request is in flight (double submit), a retry
  * needs an existing transaction with attempts left, and offline uses no attempt.
