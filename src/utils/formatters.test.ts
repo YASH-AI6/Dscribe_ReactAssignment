@@ -3,6 +3,7 @@ import {
   formatCurrency,
   formatCvv,
   formatExpiry,
+  formatPreviewNumber,
   getLast4,
   sanitizeAmountInput,
   shortTransactionId,
@@ -24,6 +25,17 @@ describe('formatCardNumber', () => {
   it('drops digits beyond the brand length', () => {
     expect(formatCardNumber('37828224631000599')).toBe('3782 822463 10005');
     expect(formatCardNumber('42424242424242429999')).toBe('4242 4242 4242 4242');
+  });
+});
+
+describe('formatPreviewNumber', () => {
+  it('fills the rest of the card with dots', () => {
+    expect(formatPreviewNumber('')).toBe('•••• •••• •••• ••••');
+    expect(formatPreviewNumber('42424')).toBe('4242 4••• •••• ••••');
+  });
+
+  it('switches to the Amex layout', () => {
+    expect(formatPreviewNumber('37')).toBe('37•• •••••• •••••');
   });
 });
 

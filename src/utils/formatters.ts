@@ -20,6 +20,22 @@ export function formatCardNumber(raw: string): string {
   return parts.join(' ');
 }
 
+/** Card-face version: typed digits, then dots for the rest, in the brand's grouping. */
+export function formatPreviewNumber(raw: string): string {
+  const digits = digitsOnly(raw);
+  const rule = getCardRule(detectCardType(digits));
+  const padded = digits.slice(0, rule.length).padEnd(rule.length, '•');
+
+  let cursor = 0;
+  return rule.groups
+    .map((size) => {
+      const group = padded.slice(cursor, cursor + size);
+      cursor += size;
+      return group;
+    })
+    .join(' ');
+}
+
 /**
  * Turns typing into MM/YY. A leading 2-9 can only be a single-digit month, so "4" becomes "04".
  * The slash only appears once the year starts, which keeps backspacing natural.
