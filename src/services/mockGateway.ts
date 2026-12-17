@@ -18,7 +18,7 @@ export type GatewayResponse =
   | { status: 'failed'; transactionId: string; reason: string };
 
 /** Lets tests decide the outcome instead of relying on Math.random. */
-export type RandomSource = () => number;
+type RandomSource = () => number;
 
 const abortError = () => new DOMException('The payment request was aborted', 'AbortError');
 

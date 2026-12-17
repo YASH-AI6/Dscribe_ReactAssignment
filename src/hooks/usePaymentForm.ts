@@ -6,17 +6,18 @@ import type {
   PaymentFormField,
   PaymentFormValues,
 } from '../types/payment';
-import { detectCardType } from '../utils/cardType';
+import { detectCardType, getCardRule } from '../utils/cardType';
 import {
   digitsOnly,
   formatCardNumber,
+  formatCurrency,
   formatCvv,
   formatExpiry,
   sanitizeAmountInput,
 } from '../utils/formatters';
-import { isFormValid, validatePaymentForm } from '../utils/validation';
+import { isFormValid, validateAmount, validatePaymentForm } from '../utils/validation';
 
-export const INITIAL_FORM_VALUES: PaymentFormValues = {
+const INITIAL_FORM_VALUES: PaymentFormValues = {
   cardholderName: '',
   cardNumber: '',
   expiry: '',
@@ -73,8 +74,14 @@ export function usePaymentForm({ onValidSubmit }: UsePaymentFormOptions) {
     () => detectCardType(digitsOnly(values.cardNumber)),
     [values.cardNumber],
   );
+  const cvvLength = getCardRule(cardType).cvvLength;
   const allErrors = useMemo(() => validatePaymentForm(values), [values]);
   const isValid = isFormValid(allErrors);
+
+  // "Pay ₹499.00" once the amount is valid, plain "Pay" until then.
+  const payLabel = validateAmount(values.amount)
+    ? 'Pay'
+    : `Pay ${formatCurrency(Number(values.amount), values.currency)}`;
 
   // Only show an error after the user has left the field once; from then on it updates live.
   const errors: PaymentFormErrors = useMemo(
@@ -127,7 +134,9 @@ export function usePaymentForm({ onValidSubmit }: UsePaymentFormOptions) {
     values,
     errors,
     cardType,
+    cvvLength,
     isValid,
+    payLabel,
     isCvvFocused,
     setCvvFocused,
     setField,
@@ -138,3 +147,5 @@ export function usePaymentForm({ onValidSubmit }: UsePaymentFormOptions) {
     reset,
   };
 }
+
+export type PaymentFormState = ReturnType<typeof usePaymentForm>;

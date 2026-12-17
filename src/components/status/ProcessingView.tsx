@@ -1,5 +1,5 @@
 import { useEffect, useState, type Ref } from 'react';
-import type { PaymentSummary } from '../../store/paymentSlice';
+import type { PaymentSummary } from '../../types/payment';
 import { MAX_ATTEMPTS } from '../../store/paymentSlice';
 import { SLOW_NOTICE_DELAY_MS } from '../../utils/constants';
 import { formatCurrency } from '../../utils/formatters';

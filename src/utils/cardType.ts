@@ -1,6 +1,6 @@
 import type { CardType } from '../types/payment';
 
-export interface CardRule {
+interface CardRule {
   label: string;
   length: number;
   /** How the digits are grouped on screen, e.g. Amex is 4-6-5. */
@@ -8,14 +8,14 @@ export interface CardRule {
   cvvLength: number;
 }
 
-export const CARD_RULES: Record<Exclude<CardType, 'unknown'>, CardRule> = {
+const CARD_RULES: Record<Exclude<CardType, 'unknown'>, CardRule> = {
   visa: { label: 'Visa', length: 16, groups: [4, 4, 4, 4], cvvLength: 3 },
   mastercard: { label: 'Mastercard', length: 16, groups: [4, 4, 4, 4], cvvLength: 3 },
   amex: { label: 'American Express', length: 15, groups: [4, 6, 5], cvvLength: 4 },
 };
 
 /** Used while the brand is still unknown, so typing never feels blocked. */
-export const FALLBACK_RULE: CardRule = {
+const FALLBACK_RULE: CardRule = {
   label: 'Card',
   length: 16,
   groups: [4, 4, 4, 4],

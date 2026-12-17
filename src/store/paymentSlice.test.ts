@@ -1,14 +1,7 @@
-import type { PaymentOutcome } from '../services/paymentApi';
-import type { PaymentFormValues } from '../types/payment';
+import type { PaymentFormValues, PaymentOutcome } from '../types/payment';
 import { MESSAGES } from '../utils/errors';
 import { createAppStore, type ThunkDeps } from './index';
-import {
-  MAX_ATTEMPTS,
-  paymentReset,
-  selectAttemptsExhausted,
-  selectCanRetry,
-  submitPayment,
-} from './paymentSlice';
+import { MAX_ATTEMPTS, paymentReset, selectCanRetry, submitPayment } from './paymentSlice';
 
 const values: PaymentFormValues = {
   cardholderName: 'Yash Saini',
@@ -80,7 +73,6 @@ describe('submitPayment', () => {
     await store.dispatch(submitPayment(values, 'retry'));
 
     expect(selectCanRetry(store.getState())).toBe(false);
-    expect(selectAttemptsExhausted(store.getState())).toBe(true);
 
     await store.dispatch(submitPayment(values, 'retry'));
     expect(sendPayment).toHaveBeenCalledTimes(MAX_ATTEMPTS);

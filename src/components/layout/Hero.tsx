@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="mx-auto grid max-w-content items-center gap-12 px-4 pt-12 pb-20 md:px-8 md:pt-16 md:pb-28 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10"
+      className="relative mx-auto grid max-w-content items-center gap-12 px-4 pt-12 pb-20 md:px-8 md:pt-16 md:pb-28 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10"
     >
       <div>
         <DemoBadge className="animate-rise" />

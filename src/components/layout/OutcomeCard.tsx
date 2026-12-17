@@ -1,6 +1,6 @@
 import { useCountUp } from '../../hooks/useCountUp';
 
-export type OutcomeTone = 'success' | 'error' | 'warning';
+type OutcomeTone = 'success' | 'error' | 'warning';
 
 interface OutcomeCardProps {
   tone: OutcomeTone;

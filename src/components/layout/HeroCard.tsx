@@ -3,12 +3,12 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useScrollLinked } from '../../hooks/useScrollLinked';
 import { setCardPose } from '../../utils/card3d';
 import { previewGroups } from '../../utils/formatters';
-import CardBack from '../card/CardBack';
-import CardFront from '../card/CardFront';
-import CardShell from '../card/CardShell';
+import CardBack from '../payment/CardBack';
+import CardFront from '../payment/CardFront';
+import CardShell from '../payment/CardShell';
 
 /** One full turn of the card while the hero scrolls away. */
-export const HERO_SPIN_DEG = 360;
+const HERO_SPIN_DEG = 360;
 /** The turn completes after scrolling this fraction of the viewport height. */
 const SPIN_DISTANCE_VH = 0.92;
 const REST_X = 8;

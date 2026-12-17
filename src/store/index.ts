@@ -57,6 +57,6 @@ export const createAppStore = (deps: Partial<ThunkDeps> = {}) => {
 
 export const store = createAppStore();
 
-export type AppStore = ReturnType<typeof createAppStore>;
+type AppStore = ReturnType<typeof createAppStore>;
 export type AppDispatch = AppStore['dispatch'];
 export type AppThunk<ReturnType = void> = ThunkAction<ReturnType, RootState, ThunkDeps, UnknownAction>;

@@ -1,41 +1,71 @@
-import { useEffect, useRef, useState } from 'react';
-import { FIELD_IDS } from '../../hooks/usePaymentForm';
+import { useEffect, useRef } from 'react';
 import { usePayment } from '../../hooks/usePayment';
+import { FIELD_IDS, usePaymentForm } from '../../hooks/usePaymentForm';
 import StatusScreen from '../status/StatusScreen';
+import DemoBadge from '../ui/DemoBadge';
+import SectionHeading from '../ui/SectionHeading';
+import CardPreview from './CardPreview';
 import PaymentForm from './PaymentForm';
+import TestCards from './TestCards';
 
-/** Ties the form to the payment lifecycle: form while idle, status screen otherwise. */
+/** The checkout section: card preview and test cards beside either the form or the payment status. */
 export default function Checkout() {
   const { payment, canRetry, announcement, pay, retry, startNewPayment } = usePayment();
-  // Bumping the key remounts the form, which is the simplest way to clear every field.
-  const [formKey, setFormKey] = useState(0);
+  const form = usePaymentForm({ onValidSubmit: pay });
+  const isIdle = payment.status === 'idle';
   const shouldFocusForm = useRef(false);
 
+  // After "New payment", put focus back on the first field once the form is showing again.
   useEffect(() => {
-    if (shouldFocusForm.current && payment.status === 'idle') {
+    if (shouldFocusForm.current && isIdle) {
       shouldFocusForm.current = false;
       document.getElementById(FIELD_IDS.cardholderName)?.focus();
     }
-  }, [payment.status, formKey]);
+  }, [isIdle]);
 
   const handleNewPayment = () => {
     shouldFocusForm.current = true;
+    form.reset();
     startNewPayment();
-    setFormKey((key) => key + 1);
   };
 
-  const resultPanel =
-    payment.status === 'idle' ? null : (
-      <StatusScreen payment={payment} canRetry={canRetry} onRetry={retry} onNewPayment={handleNewPayment} />
-    );
-
   return (
-    <>
-      {/* Always mounted, so screen readers reliably pick up each change. */}
+    <section id="checkout" aria-labelledby="checkout-title" className="scroll-mt-6">
+      <SectionHeading
+        id="checkout-title"
+        kicker="Try it"
+        title="Checkout"
+        lede="Fill in the card details, or pick a test card."
+        aside={<DemoBadge />}
+      />
+
+      {/* Always mounted, so screen readers reliably pick up each status change. */}
       <div role="status" aria-live="polite" className="sr-only">
         {announcement}
       </div>
-      <PaymentForm key={formKey} onSubmit={pay} notice={payment.offlineNotice} resultPanel={resultPanel} />
-    </>
+
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
+        {/* On mobile the card sits above the form; on desktop it moves to the right column. */}
+        <aside className="space-y-6 lg:sticky lg:top-8 lg:order-2">
+          <CardPreview
+            cardType={form.cardType}
+            cardNumber={form.values.cardNumber}
+            cardholderName={form.values.cardholderName}
+            expiry={form.values.expiry}
+            cvvLength={form.cvvLength}
+            flipped={form.isCvvFocused}
+          />
+          <TestCards selectedNumber={form.values.cardNumber} onUse={form.fillTestCard} disabled={!isIdle} />
+        </aside>
+
+        <div className="lg:order-1">
+          {isIdle ? (
+            <PaymentForm form={form} notice={payment.offlineNotice} />
+          ) : (
+            <StatusScreen payment={payment} canRetry={canRetry} onRetry={retry} onNewPayment={handleNewPayment} />
+          )}
+        </div>
+      </div>
+    </section>
   );
 }

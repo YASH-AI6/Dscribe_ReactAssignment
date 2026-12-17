@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /** Accessibility props every control inside a Field must spread onto itself. */
-export interface FieldControlProps {
+interface FieldControlProps {
   id: string;
   'aria-describedby'?: string;
   'aria-invalid': boolean;

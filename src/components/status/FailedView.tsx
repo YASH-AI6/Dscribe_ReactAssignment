@@ -1,11 +1,11 @@
 import type { Ref } from 'react';
-import type { FailureKind, PaymentSummary as Summary } from '../../store/paymentSlice';
-import PaymentSummary from './PaymentSummary';
+import type { FailureKind, PaymentSummary } from '../../types/payment';
+import PaymentReceipt from './PaymentReceipt';
 import RetryActions from './RetryActions';
 import StatusIcon from './StatusIcon';
 
 interface FailedViewProps {
-  summary: Summary;
+  summary: PaymentSummary;
   transactionId: string;
   attempt: number;
   failureKind: FailureKind;
@@ -46,7 +46,7 @@ export default function FailedView({
           {copy.lead} <span className="font-semibold text-ink">{message}</span>
         </p>
       </div>
-      <PaymentSummary summary={summary} transactionId={transactionId} />
+      <PaymentReceipt summary={summary} transactionId={transactionId} />
       <RetryActions attempt={attempt} canRetry={canRetry} onRetry={onRetry} onNewPayment={onNewPayment} />
     </div>
   );

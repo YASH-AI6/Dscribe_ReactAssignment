@@ -12,7 +12,7 @@ import {
 import { formatCurrency } from '../utils/formatters';
 
 /** One sentence for the screen-reader live region, describing where the payment is now. */
-export function describeStatus(payment: PaymentState): string {
+function describeStatus(payment: PaymentState): string {
   const { status, summary, attempt } = payment;
   if (status === 'idle' || !summary) return '';
 

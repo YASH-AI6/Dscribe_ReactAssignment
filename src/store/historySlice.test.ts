@@ -1,6 +1,5 @@
-import type { PaymentOutcome } from '../services/paymentApi';
 import { HISTORY_STORAGE_KEY } from '../services/historyStorage';
-import type { PaymentFormValues } from '../types/payment';
+import type { PaymentFormValues, PaymentOutcome } from '../types/payment';
 import { createAppStore, type ThunkDeps } from './index';
 import { paymentReset, submitPayment } from './paymentSlice';
 

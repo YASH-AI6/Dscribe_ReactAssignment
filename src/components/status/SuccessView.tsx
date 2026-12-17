@@ -1,12 +1,12 @@
 import type { Ref } from 'react';
-import type { PaymentSummary as Summary } from '../../store/paymentSlice';
+import type { PaymentSummary } from '../../types/payment';
 import { formatCurrency } from '../../utils/formatters';
 import Button from '../ui/Button';
-import PaymentSummary from './PaymentSummary';
+import PaymentReceipt from './PaymentReceipt';
 import StatusIcon from './StatusIcon';
 
 interface SuccessViewProps {
-  summary: Summary;
+  summary: PaymentSummary;
   transactionId: string;
   headingRef: Ref<HTMLHeadingElement>;
   onNewPayment: () => void;
@@ -24,7 +24,7 @@ export default function SuccessView({ summary, transactionId, headingRef, onNewP
           {formatCurrency(summary.amount, summary.currency)} was paid. Keep the transaction ID for your records.
         </p>
       </div>
-      <PaymentSummary summary={summary} transactionId={transactionId} />
+      <PaymentReceipt summary={summary} transactionId={transactionId} />
       <Button onClick={onNewPayment} fullWidth>
         New payment
       </Button>

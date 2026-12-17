@@ -1,6 +1,11 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { CardType, Currency, PaymentFormValues, PaymentStatus } from '../types/payment';
-import type { PaymentOutcome } from '../services/paymentApi';
+import type {
+  FailureKind,
+  PaymentFormValues,
+  PaymentOutcome,
+  PaymentStatus,
+  PaymentSummary,
+} from '../types/payment';
 import { toPaymentPayload } from '../services/paymentApi';
 import { detectCardType } from '../utils/cardType';
 import { MESSAGES } from '../utils/errors';
@@ -10,17 +15,6 @@ import type { AppThunk, RootState } from './index';
 /** "Maximum 3 attempts" includes the first one. */
 export const MAX_ATTEMPTS = 3;
 
-/** Safe-to-show details of the current payment. No card number, CVV or expiry. */
-export interface PaymentSummary {
-  amount: number;
-  currency: Currency;
-  cardType: CardType;
-  last4: string;
-  cardholderName: string;
-}
-
-export type FailureKind = 'gateway' | 'network';
-
 export interface PaymentState {
   status: PaymentStatus;
   transactionId: string | null;
@@ -28,7 +22,6 @@ export interface PaymentState {
   summary: PaymentSummary | null;
   createdAt: string | null;
   updatedAt: string | null;
-  /** Gateway decline vs. connection problem â€” the UI words them differently. */
   failureKind: FailureKind | null;
   failureMessage: string | null;
   /** Shown on the form when we refuse to start because the device is offline. */
@@ -122,11 +115,6 @@ export const selectCanRetry = (state: RootState): boolean => {
   return (status === 'failed' || status === 'timeout') && attempt < MAX_ATTEMPTS;
 };
 
-export const selectAttemptsExhausted = (state: RootState): boolean => {
-  const { status, attempt } = state.payment;
-  return (status === 'failed' || status === 'timeout') && attempt >= MAX_ATTEMPTS;
-};
-
 // ---- Thunks ----
 
 const toSummary = (values: PaymentFormValues): PaymentSummary => ({
@@ -137,11 +125,11 @@ const toSummary = (values: PaymentFormValues): PaymentSummary => ({
   cardholderName: values.cardholderName.trim(),
 });
 
-export type SubmitMode = 'new' | 'retry';
+type SubmitMode = 'new' | 'retry';
 
 /**
  * Runs one payment attempt. The card values arrive as an argument and are never
- * put in the store â€” only the safe summary is.
+ * put in the store; only the safe summary is.
  *
  * Guards: nothing happens while a request is in flight (double submit), a retry
  * needs an existing transaction with attempts left, and offline uses no attempt.

@@ -1,11 +1,11 @@
 import type { Ref } from 'react';
-import type { PaymentSummary as Summary } from '../../store/paymentSlice';
-import PaymentSummary from './PaymentSummary';
+import type { PaymentSummary } from '../../types/payment';
+import PaymentReceipt from './PaymentReceipt';
 import RetryActions from './RetryActions';
 import StatusIcon from './StatusIcon';
 
 interface TimeoutViewProps {
-  summary: Summary;
+  summary: PaymentSummary;
   transactionId: string;
   attempt: number;
   message: string;
@@ -34,7 +34,7 @@ export default function TimeoutView({
         </h2>
         <p className="text-muted">{message}</p>
       </div>
-      <PaymentSummary summary={summary} transactionId={transactionId} />
+      <PaymentReceipt summary={summary} transactionId={transactionId} />
       <RetryActions attempt={attempt} canRetry={canRetry} onRetry={onRetry} onNewPayment={onNewPayment} />
     </div>
   );

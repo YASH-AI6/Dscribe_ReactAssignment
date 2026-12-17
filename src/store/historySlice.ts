@@ -3,7 +3,7 @@ import { MAX_HISTORY_ITEMS } from '../services/historyStorage';
 import type { Transaction } from '../types/payment';
 import { attemptSettled, attemptStarted } from './paymentSlice';
 
-export interface HistoryState {
+interface HistoryState {
   /** Newest first. One entry per transaction ID, however many attempts it took. */
   items: Transaction[];
 }

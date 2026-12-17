@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import type { CardType } from '../../types/payment';
 import type { PreviewGroup } from '../../utils/formatters';
-import CardBadge from '../payment/CardBadge';
+import CardBadge from './CardBadge';
 
 interface CardFrontProps {
   cardType: CardType;

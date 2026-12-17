@@ -1,14 +1,14 @@
-import type { PaymentSummary as Summary } from '../../store/paymentSlice';
+import type { PaymentSummary } from '../../types/payment';
 import { getCardRule } from '../../utils/cardType';
 import { formatCurrency, maskCardNumber } from '../../utils/formatters';
 
-interface PaymentSummaryProps {
-  summary: Summary;
+interface PaymentReceiptProps {
+  summary: PaymentSummary;
   transactionId: string;
 }
 
 /** The facts every result screen repeats: amount, card and the transaction reference. */
-export default function PaymentSummary({ summary, transactionId }: PaymentSummaryProps) {
+export default function PaymentReceipt({ summary, transactionId }: PaymentReceiptProps) {
   return (
     <dl className="grid w-full gap-3 rounded-control border border-line bg-bg p-4 text-left text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6">
       <dt className="text-muted">Amount</dt>

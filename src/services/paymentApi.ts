@@ -1,17 +1,10 @@
-import type { PaymentFormValues, PaymentPayload } from '../types/payment';
+import type { PaymentFormValues, PaymentOutcome, PaymentPayload } from '../types/payment';
 import { MESSAGES } from '../utils/errors';
 import { digitsOnly } from '../utils/formatters';
 import { mockGateway, type GatewayResponse } from './mockGateway';
 
 /** The frontend stops waiting after this long, even if the gateway is still busy. */
 export const PAYMENT_TIMEOUT_MS = 6_000;
-
-/** Every way a payment attempt can end, already translated for the UI. */
-export type PaymentOutcome =
-  | { kind: 'success'; processedAt: string }
-  | { kind: 'failed'; reason: string }
-  | { kind: 'timeout'; message: string }
-  | { kind: 'network'; message: string };
 
 export type Gateway = (payload: PaymentPayload, signal: AbortSignal) => Promise<GatewayResponse>;
 

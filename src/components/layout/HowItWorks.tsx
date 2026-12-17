@@ -5,6 +5,7 @@ import { PAYMENT_TIMEOUT_MS } from '../../services/paymentApi';
 import { MAX_ATTEMPTS } from '../../store/paymentSlice';
 import { SLOW_NOTICE_DELAY_MS } from '../../utils/constants';
 import Reveal from '../ui/Reveal';
+import SectionHeading from '../ui/SectionHeading';
 import OutcomeCard from './OutcomeCard';
 
 const seconds = (ms: number) => ms / 1000;
@@ -49,17 +50,13 @@ export default function HowItWorks() {
   const outcomes = useInView<HTMLDivElement>(0.3);
 
   return (
-    <section id="how-it-works" aria-labelledby="how-title" className="mx-auto mb-24 max-w-content scroll-mt-6 px-4 md:px-8">
-      <Reveal>
-        <p className="mb-3 text-xs font-semibold tracking-[0.14em] text-accent uppercase">How it works</p>
-        <h2 id="how-title" className="max-w-[22ch] font-display text-2xl font-semibold tracking-tight md:text-[32px] md:leading-tight">
-          One payment, three possible endings.
-        </h2>
-        <p className="mt-3 max-w-[62ch] text-muted">
-          The mock gateway behaves like a real bank: usually quick, sometimes declining, occasionally too slow.
-          Every ending is handled, and none of them leaves you guessing.
-        </p>
-      </Reveal>
+    <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-6">
+      <SectionHeading
+        id="how-title"
+        kicker="How it works"
+        title="One payment, three possible endings."
+        lede="The mock gateway behaves like a real bank: usually quick, sometimes declining, occasionally too slow. Every ending is handled, and none of them leaves you guessing."
+      />
 
       {/* The journey: a stroke draws through the four steps as they scroll in. */}
       <div ref={steps.ref} className="relative mt-12">

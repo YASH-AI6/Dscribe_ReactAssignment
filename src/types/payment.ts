@@ -33,6 +33,25 @@ export interface Transaction {
   failureReason?: string;
 }
 
+/** Every way a payment attempt can end, already translated for the UI. */
+export type PaymentOutcome =
+  | { kind: 'success'; processedAt: string }
+  | { kind: 'failed'; reason: string }
+  | { kind: 'timeout'; message: string }
+  | { kind: 'network'; message: string };
+
+/** A bank decline vs. a connection problem: the UI words them differently. */
+export type FailureKind = 'gateway' | 'network';
+
+/** Safe-to-show details of the current payment. No card number, CVV or expiry. */
+export interface PaymentSummary {
+  amount: number;
+  currency: Currency;
+  cardType: CardType;
+  last4: string;
+  cardholderName: string;
+}
+
 /** Raw form values as the user types them. */
 export interface PaymentFormValues {
   cardholderName: string;

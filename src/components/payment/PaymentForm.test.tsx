@@ -1,13 +1,21 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { usePaymentForm } from '../../hooks/usePaymentForm';
+import type { PaymentFormValues } from '../../types/payment';
 import PaymentForm from './PaymentForm';
 
 const FUTURE_EXPIRY = '1230'; // typed as digits, shows as 12/30
 
+/** The form with its real hook, the way Checkout wires it. */
+function FormHarness({ onSubmit }: { onSubmit: (values: PaymentFormValues) => void }) {
+  const form = usePaymentForm({ onValidSubmit: onSubmit });
+  return <PaymentForm form={form} />;
+}
+
 function setup() {
   const onSubmit = vi.fn();
   const user = userEvent.setup();
-  render(<PaymentForm onSubmit={onSubmit} />);
+  render(<FormHarness onSubmit={onSubmit} />);
   return { onSubmit, user };
 }
 
@@ -78,11 +86,8 @@ describe('PaymentForm', () => {
     expect(screen.getByText('This card has expired')).toBeInTheDocument();
   });
 
-  it('fills a test card in one click and switches currency', async () => {
+  it('switches currency', async () => {
     const { user } = setup();
-    await user.click(screen.getByRole('button', { name: /use test card 5555/i }));
-    expect(screen.getByLabelText('Card number')).toHaveValue('5555 5555 5555 4444');
-
     await user.click(screen.getByRole('radio', { name: 'USD' }));
     expect(screen.getByRole('radio', { name: 'USD' })).toBeChecked();
   });

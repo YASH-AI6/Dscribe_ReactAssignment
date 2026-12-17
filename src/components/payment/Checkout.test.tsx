@@ -1,6 +1,6 @@
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { PaymentOutcome } from '../../services/paymentApi';
+import type { PaymentOutcome } from '../../types/payment';
 import type { ThunkDeps } from '../../store';
 import { MESSAGES } from '../../utils/errors';
 import { SLOW_NOTICE_DELAY_MS } from '../../utils/constants';
@@ -33,6 +33,16 @@ async function fillAndPay(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('Checkout flow', () => {
+  it('fills the card number from a pickable test card', async () => {
+    const { user } = setup([]);
+    const mastercard = screen.getByRole('button', { name: /use test card 5555/i });
+    expect(mastercard).toHaveAttribute('aria-pressed', 'false');
+
+    await user.click(mastercard);
+    expect(screen.getByLabelText('Card number')).toHaveValue('5555 5555 5555 4444');
+    expect(mastercard).toHaveAttribute('aria-pressed', 'true');
+  });
+
   it('shows success, focuses the heading, and "New payment" returns focus to a fresh form', async () => {
     const { user } = setup([success]);
     await fillAndPay(user);

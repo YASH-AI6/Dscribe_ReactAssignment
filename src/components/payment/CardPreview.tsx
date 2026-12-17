@@ -4,9 +4,9 @@ import { useTypedValue } from '../../hooks/useTypedValue';
 import type { CardType } from '../../types/payment';
 import { setCardPose } from '../../utils/card3d';
 import { digitsOnly, previewGroups } from '../../utils/formatters';
-import CardBack from '../card/CardBack';
-import CardFront from '../card/CardFront';
-import CardShell from '../card/CardShell';
+import CardBack from './CardBack';
+import CardFront from './CardFront';
+import CardShell from './CardShell';
 
 interface CardPreviewProps {
   cardType: CardType;
