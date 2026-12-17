@@ -12,7 +12,7 @@ export default function TransactionHistory() {
   const selected = items.find((item) => item.id === selectedId);
 
   return (
-    <section aria-labelledby="history-title" className="mt-16">
+    <section id="history" aria-labelledby="history-title" className="mt-20 scroll-mt-6">
       <div className="mb-4 flex items-baseline justify-between gap-4">
         <h2 id="history-title" className="font-display text-2xl font-semibold">
           Transaction history
