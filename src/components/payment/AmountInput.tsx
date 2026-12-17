@@ -50,7 +50,7 @@ export default function AmountInput({
               disabled={disabled}
               onChange={(e) => onChange(e.target.value)}
               onBlur={onBlur}
-              className={`${inputClassName} pl-8 font-mono text-[15px]`}
+              className={`${inputClassName} pl-8 font-mono`}
             />
           </div>
 

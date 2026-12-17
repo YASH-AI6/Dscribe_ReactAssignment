@@ -4,6 +4,7 @@ import Footer from './components/layout/Footer';
 import Header from './components/layout/Header';
 import Hero from './components/layout/Hero';
 import Checkout from './components/payment/Checkout';
+import DemoBadge from './components/ui/DemoBadge';
 
 export default function App() {
   return (
@@ -25,10 +26,7 @@ export default function App() {
               </h2>
               <p className="mt-1 text-muted">Fill in the card details, or pick a test card.</p>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-warning/30 bg-warning/10 px-3 py-1 text-sm font-medium text-warning">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-warning" />
-              Demo mode, no real money is charged
-            </span>
+            <DemoBadge />
           </div>
           <Checkout />
         </section>

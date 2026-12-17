@@ -23,7 +23,7 @@ export default function ExpiryInput({ id, value, error, disabled, onChange, onBl
           disabled={disabled}
           onChange={(e) => onChange(e.target.value)}
           onBlur={onBlur}
-          className={`${inputClassName} font-mono text-[15px]`}
+          className={`${inputClassName} font-mono`}
         />
       )}
     </Field>

@@ -14,6 +14,8 @@
   --color-success: #047857;
   --color-error: #b91c1c;
   --color-warning: #b45309;
+  /* PRD warning (#B45309) drops below 4.5:1 on its own tint, so tinted notices use a deeper amber for text. */
+  --color-warning-ink: #92400e;
   --color-border: #e5e7eb;
 }
 
@@ -28,6 +30,7 @@
   --color-success: #34d399;
   --color-error: #f87171;
   --color-warning: #fbbf24;
+  --color-warning-ink: #fbbf24;
   --color-border: #262e48;
 }
 
@@ -41,6 +44,7 @@
   --color-success: var(--color-success);
   --color-error: var(--color-error);
   --color-warning: var(--color-warning);
+  --color-warning-ink: var(--color-warning-ink);
   --color-line: var(--color-border);
 
   --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;

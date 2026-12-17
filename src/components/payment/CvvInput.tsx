@@ -28,7 +28,7 @@ export default function CvvInput({ id, value, maxLength, error, disabled, onChan
           onChange={(e) => onChange(e.target.value)}
           onFocus={onFocus}
           onBlur={onBlur}
-          className={`${inputClassName} font-mono text-[15px] tracking-widest`}
+          className={`${inputClassName} font-mono tracking-widest`}
         />
       )}
     </Field>

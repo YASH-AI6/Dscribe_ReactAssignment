@@ -1,3 +1,5 @@
+import DemoBadge from '../ui/DemoBadge';
+
 const HIGHLIGHTS = [
   { value: '6s', label: 'Timeout guard' },
   { value: '3', label: 'Safe retries, one ID' },
@@ -7,10 +9,7 @@ const HIGHLIGHTS = [
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="mx-auto max-w-content px-4 pt-12 pb-20 md:px-8 md:pt-20 md:pb-28">
-      <p className="inline-flex animate-rise items-center gap-2 rounded-full border border-warning/30 bg-warning/10 px-3 py-1 text-sm font-medium text-warning">
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-warning" />
-        Demo mode, no real money is charged
-      </p>
+      <DemoBadge className="animate-rise" />
 
       <h1
         id="hero-title"

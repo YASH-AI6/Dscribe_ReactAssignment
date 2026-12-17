@@ -1,4 +1,5 @@
 import type { CardType } from '../../types/payment';
+import { getCardRule } from '../../utils/cardType';
 import CardBadge from './CardBadge';
 
 interface TestCardsProps {
@@ -22,10 +23,16 @@ export default function TestCards({ disabled, onUse }: TestCardsProps) {
       <ul className="mt-3 divide-y divide-line">
         {TEST_CARDS.map((card) => (
           <li key={card.number} className="flex items-center gap-3 py-2.5">
-            <CardBadge cardType={card.type} className="w-[6.5rem] justify-start" />
+            {/* On narrow screens the badge moves into the note line to save width. */}
+            <span className="hidden shrink-0 sm:block">
+              <CardBadge cardType={card.type} className="w-[6.5rem]" />
+            </span>
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-sm font-medium text-ink">{card.number}</p>
-              <p className="text-xs text-muted">{card.note}</p>
+              <p className="font-mono text-sm font-medium whitespace-nowrap text-ink">{card.number}</p>
+              <p className="text-xs text-muted">
+                <span className="sm:hidden">{getCardRule(card.type).label} · </span>
+                {card.note}
+              </p>
             </div>
             <button
               type="button"

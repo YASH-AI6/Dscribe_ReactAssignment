@@ -5,7 +5,7 @@ type HistoryStatus = Transaction['status'];
 const STATUS_STYLE: Record<HistoryStatus, { label: string; className: string; icon: string }> = {
   success: { label: 'Successful', className: 'bg-success/10 text-success', icon: 'M4.5 10.5l3.5 3.5 7.5-8' },
   failed: { label: 'Failed', className: 'bg-error/10 text-error', icon: 'M6 6l8 8M14 6l-8 8' },
-  timeout: { label: 'Timed out', className: 'bg-warning/10 text-warning', icon: 'M10 6v4.5l2.5 1.5' },
+  timeout: { label: 'Timed out', className: 'bg-warning/10 text-warning-ink', icon: 'M10 6v4.5l2.5 1.5' },
   processing: { label: 'Processing', className: 'bg-accent/10 text-accent', icon: 'M10 4v3M10 13v3M4 10h3M13 10h3' },
 };
 

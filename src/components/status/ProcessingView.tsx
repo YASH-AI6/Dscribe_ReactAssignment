@@ -40,7 +40,7 @@ export default function ProcessingView({ summary, attempt, headingRef }: Process
       </p>
 
       {isSlow && (
-        <p className="animate-rise rounded-control border border-warning/30 bg-warning/10 px-4 py-2.5 text-sm font-medium text-warning">
+        <p className="animate-rise rounded-control border border-warning/30 bg-warning/10 px-4 py-2.5 text-sm font-medium text-warning-ink">
           This is taking longer than usual. Hang tight…
         </p>
       )}

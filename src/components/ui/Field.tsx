@@ -19,7 +19,7 @@ interface FieldProps {
 /** Shared look for text inputs, so every field feels the same. */
 export const inputClassName = [
   'block w-full min-h-control rounded-control border bg-surface px-3.5 text-base text-ink',
-  'placeholder:text-muted/60 transition-[border-color,box-shadow] duration-200',
+  'placeholder:text-muted/85 transition-[border-color,box-shadow] duration-200',
   'border-line hover:border-muted/50',
   'focus:outline-none focus-visible:outline-none focus:border-accent focus:ring-4 focus:ring-accent/15',
   'aria-[invalid=true]:border-error aria-[invalid=true]:focus:ring-error/15',

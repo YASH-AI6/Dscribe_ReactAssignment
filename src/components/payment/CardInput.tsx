@@ -28,9 +28,10 @@ export default function CardInput({ id, value, cardType, error, disabled, onChan
             disabled={disabled}
             onChange={(e) => onChange(e.target.value)}
             onBlur={onBlur}
-            className={`${inputClassName} pr-28 font-mono text-[15px] tracking-wide`}
+            className={`${inputClassName} font-mono tracking-wide sm:pr-28`}
           />
-          <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
+          {/* Inside the input on wider screens; on phones it sits on the label row so the number has room. */}
+          <div className="pointer-events-none absolute -top-[31px] right-0 flex items-center sm:inset-y-0 sm:top-0 sm:right-3">
             <CardBadge cardType={cardType} />
           </div>
           {/* Screen readers hear the detected brand without it stealing focus. */}

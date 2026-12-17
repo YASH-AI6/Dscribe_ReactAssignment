@@ -59,84 +59,84 @@ export default function PaymentForm({ onSubmit, notice, resultPanel }: PaymentFo
       {resultPanel ? (
         <div className="lg:order-1">{resultPanel}</div>
       ) : (
-      <form
-        noValidate
-        onSubmit={form.handleSubmit}
-        aria-labelledby="checkout-title"
-        className="rounded-card border border-line bg-surface p-5 shadow-sm sm:p-8 lg:order-1"
-      >
-        <div className="space-y-5">
-          <Field id={FIELD_IDS.cardholderName} label="Cardholder name" error={errors.cardholderName}>
-            {(control) => (
-              <input
-                {...control}
-                type="text"
-                autoComplete="cc-name"
-                placeholder="As printed on the card"
-                value={values.cardholderName}
-                onChange={(e) => form.setField('cardholderName', e.target.value)}
-                onBlur={() => form.markTouched('cardholderName')}
-                className={inputClassName}
-              />
-            )}
-          </Field>
+        <form
+          noValidate
+          onSubmit={form.handleSubmit}
+          aria-labelledby="checkout-title"
+          className="rounded-card border border-line bg-surface p-5 shadow-sm sm:p-8 lg:order-1"
+        >
+          <div className="space-y-5">
+            <Field id={FIELD_IDS.cardholderName} label="Cardholder name" error={errors.cardholderName}>
+              {(control) => (
+                <input
+                  {...control}
+                  type="text"
+                  autoComplete="cc-name"
+                  placeholder="As printed on the card"
+                  value={values.cardholderName}
+                  onChange={(e) => form.setField('cardholderName', e.target.value)}
+                  onBlur={() => form.markTouched('cardholderName')}
+                  className={inputClassName}
+                />
+              )}
+            </Field>
 
-          <CardInput
-            id={FIELD_IDS.cardNumber}
-            value={values.cardNumber}
-            cardType={cardType}
-            error={errors.cardNumber}
-            onChange={(raw) => form.setField('cardNumber', raw)}
-            onBlur={() => form.markTouched('cardNumber')}
-          />
-
-          <div className="grid grid-cols-2 gap-4">
-            <ExpiryInput
-              id={FIELD_IDS.expiry}
-              value={values.expiry}
-              error={errors.expiry}
-              onChange={(raw) => form.setField('expiry', raw)}
-              onBlur={() => form.markTouched('expiry')}
+            <CardInput
+              id={FIELD_IDS.cardNumber}
+              value={values.cardNumber}
+              cardType={cardType}
+              error={errors.cardNumber}
+              onChange={(raw) => form.setField('cardNumber', raw)}
+              onBlur={() => form.markTouched('cardNumber')}
             />
-            <CvvInput
-              id={FIELD_IDS.cvv}
-              value={values.cvv}
-              maxLength={getCardRule(cardType).cvvLength}
-              error={errors.cvv}
-              onChange={(raw) => form.setField('cvv', raw)}
-              onFocus={() => form.setCvvFocused(true)}
-              onBlur={() => {
-                form.setCvvFocused(false);
-                form.markTouched('cvv');
-              }}
+
+            <div className="grid grid-cols-2 gap-4">
+              <ExpiryInput
+                id={FIELD_IDS.expiry}
+                value={values.expiry}
+                error={errors.expiry}
+                onChange={(raw) => form.setField('expiry', raw)}
+                onBlur={() => form.markTouched('expiry')}
+              />
+              <CvvInput
+                id={FIELD_IDS.cvv}
+                value={values.cvv}
+                maxLength={getCardRule(cardType).cvvLength}
+                error={errors.cvv}
+                onChange={(raw) => form.setField('cvv', raw)}
+                onFocus={() => form.setCvvFocused(true)}
+                onBlur={() => {
+                  form.setCvvFocused(false);
+                  form.markTouched('cvv');
+                }}
+              />
+            </div>
+
+            <AmountInput
+              id={FIELD_IDS.amount}
+              value={values.amount}
+              currency={values.currency}
+              error={errors.amount}
+              onChange={(raw) => form.setField('amount', raw)}
+              onBlur={() => form.markTouched('amount')}
+              onCurrencyChange={form.setCurrency}
             />
           </div>
 
-          <AmountInput
-            id={FIELD_IDS.amount}
-            value={values.amount}
-            currency={values.currency}
-            error={errors.amount}
-            onChange={(raw) => form.setField('amount', raw)}
-            onBlur={() => form.markTouched('amount')}
-            onCurrencyChange={form.setCurrency}
-          />
-        </div>
+          {notice && (
+            <p role="alert" className="mt-6 rounded-control border border-warning/30 bg-warning/10 p-3 text-sm font-medium text-warning-ink">
+              {notice}
+            </p>
+          )}
 
-        {notice && (
-          <p role="alert" className="mt-6 rounded-control border border-warning/30 bg-warning/10 p-3 text-sm font-medium text-warning">
-            {notice}
+          <Button type="submit" fullWidth disabled={!form.isValid} className="mt-8 text-base">
+            <LockIcon />
+            {payLabel}
+          </Button>
+          <p className="mt-3 text-center text-sm text-muted">
+            Demo mode, no real money is charged. Card details never leave this browser.
           </p>
-        )}
-
-        <Button type="submit" fullWidth disabled={!form.isValid} className="mt-8 text-base">
-          <LockIcon />
-          {payLabel}
-        </Button>
-        <p className="mt-3 text-center text-sm text-muted">
-          Demo mode, no real money is charged. Card details never leave this browser.
-        </p>
-      </form>
+        </form>
       )}
     </div>
   );
