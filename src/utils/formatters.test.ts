@@ -3,7 +3,7 @@ import {
   formatCurrency,
   formatCvv,
   formatExpiry,
-  formatPreviewNumber,
+  previewGroups,
   getLast4,
   sanitizeAmountInput,
   shortTransactionId,
@@ -28,14 +28,20 @@ describe('formatCardNumber', () => {
   });
 });
 
-describe('formatPreviewNumber', () => {
+describe('previewGroups', () => {
+  const asText = (raw: string) => previewGroups(raw).map((g) => g.text).join(' ');
+
   it('fills the rest of the card with dots', () => {
-    expect(formatPreviewNumber('')).toBe('•••• •••• •••• ••••');
-    expect(formatPreviewNumber('42424')).toBe('4242 4••• •••• ••••');
+    expect(asText('')).toBe('•••• •••• •••• ••••');
+    expect(asText('42424')).toBe('4242 4••• •••• ••••');
   });
 
   it('switches to the Amex layout', () => {
-    expect(formatPreviewNumber('37')).toBe('37•• •••••• •••••');
+    expect(asText('37')).toBe('37•• •••••• •••••');
+  });
+
+  it('marks which groups are complete', () => {
+    expect(previewGroups('42424').map((g) => g.complete)).toEqual([true, false, false, false]);
   });
 });
 

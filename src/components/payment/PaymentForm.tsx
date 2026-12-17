@@ -53,7 +53,11 @@ export default function PaymentForm({ onSubmit, notice, resultPanel }: PaymentFo
           cvvLength={getCardRule(cardType).cvvLength}
           flipped={form.isCvvFocused}
         />
-        <TestCards onUse={form.fillTestCard} disabled={Boolean(resultPanel)} />
+        <TestCards
+          selectedNumber={values.cardNumber}
+          onUse={form.fillTestCard}
+          disabled={Boolean(resultPanel)}
+        />
       </aside>
 
       {resultPanel ? (

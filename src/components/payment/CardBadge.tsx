@@ -3,6 +3,7 @@ import { getCardRule } from '../../utils/cardType';
 
 interface CardBadgeProps {
   cardType: CardType;
+  variant?: 'default' | 'onCard';
   className?: string;
 }
 
@@ -19,13 +20,19 @@ const SHORT_LABEL: Record<Exclude<CardType, 'unknown'>, string> = {
   amex: 'Amex',
 };
 
-export default function CardBadge({ cardType, className = '' }: CardBadgeProps) {
+// On a card face the chip is always light, whatever the page theme.
+const VARIANT_CLASSES = {
+  default: 'border-line bg-bg text-ink',
+  onCard: 'border-white/20 bg-white/90 text-[#111827]',
+};
+
+export default function CardBadge({ cardType, variant = 'default', className = '' }: CardBadgeProps) {
   if (cardType === 'unknown') return null;
 
   return (
     <span
       title={getCardRule(cardType).label}
-      className={`inline-flex items-center gap-1.5 rounded-md border border-line bg-bg px-2 py-1 text-xs font-semibold text-ink ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-semibold ${VARIANT_CLASSES[variant]} ${className}`}
     >
       <span aria-hidden="true" className={`size-2 rounded-full ${DOT_COLOR[cardType]}`} />
       {SHORT_LABEL[cardType]}

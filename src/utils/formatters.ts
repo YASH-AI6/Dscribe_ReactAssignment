@@ -20,20 +20,23 @@ export function formatCardNumber(raw: string): string {
   return parts.join(' ');
 }
 
+export interface PreviewGroup {
+  text: string;
+  /** False while the group is still partly dots, so the card face can dim it. */
+  complete: boolean;
+}
+
 /** Card-face version: typed digits, then dots for the rest, in the brand's grouping. */
-export function formatPreviewNumber(raw: string): string {
+export function previewGroups(raw: string): PreviewGroup[] {
   const digits = digitsOnly(raw);
-  const rule = getCardRule(detectCardType(digits));
-  const padded = digits.slice(0, rule.length).padEnd(rule.length, '•');
+  const { groups } = getCardRule(detectCardType(digits));
 
   let cursor = 0;
-  return rule.groups
-    .map((size) => {
-      const group = padded.slice(cursor, cursor + size);
-      cursor += size;
-      return group;
-    })
-    .join(' ');
+  return groups.map((size) => {
+    const part = digits.slice(cursor, cursor + size);
+    cursor += size;
+    return { text: part.padEnd(size, '•'), complete: part.length === size };
+  });
 }
 
 /**

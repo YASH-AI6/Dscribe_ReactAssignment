@@ -2,6 +2,7 @@ import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
+  { href: '#how-it-works', label: 'How it works' },
   { href: '#checkout', label: 'Checkout' },
   { href: '#history', label: 'History' },
 ];
