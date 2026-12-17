@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+/* Dark mode is driven by a `.dark` class on <html>, so the user's choice can override the system. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens from docs/PRD.md §5. Components only ever use these names, never raw hex values. */
+:root {
+  --color-bg: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-muted: #4b5563;
+  --color-accent: #4f46e5;
+  --color-on-accent: #ffffff;
+  --color-success: #047857;
+  --color-error: #b91c1c;
+  --color-warning: #b45309;
+  --color-border: #e5e7eb;
+}
+
+.dark {
+  --color-bg: #0b1020;
+  --color-surface: #141a2e;
+  --color-text: #e5e7eb;
+  --color-muted: #9ca3af;
+  --color-accent: #818cf8;
+  /* Light text on #818CF8 fails AA, so dark mode uses deep ink on the accent instead (~7:1). */
+  --color-on-accent: #0b1020;
+  --color-success: #34d399;
+  --color-error: #f87171;
+  --color-warning: #fbbf24;
+  --color-border: #262e48;
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --color-on-accent: var(--color-on-accent);
+  --color-success: var(--color-success);
+  --color-error: var(--color-error);
+  --color-warning: var(--color-warning);
+  --color-line: var(--color-border);
+
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --spacing-control: 44px;
+  --container-content: 1120px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg text-ink font-sans text-base antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
