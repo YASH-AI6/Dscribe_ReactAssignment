@@ -1,3 +1,4 @@
+import TransactionHistory from './components/history/TransactionHistory';
 import Checkout from './components/payment/Checkout';
 
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
         </h2>
       </header>
       <Checkout />
+      <TransactionHistory />
     </main>
   );
 }

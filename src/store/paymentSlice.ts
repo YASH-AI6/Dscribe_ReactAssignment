@@ -55,6 +55,7 @@ interface AttemptStartedPayload {
 }
 
 interface AttemptSettledPayload {
+  transactionId: string;
   outcome: PaymentOutcome;
   at: string;
 }
@@ -162,5 +163,5 @@ export const submitPayment =
 
     dispatch(attemptStarted({ transactionId, attempt, summary: toSummary(values), at: now() }));
     const outcome = await sendPayment(toPaymentPayload(values, transactionId, attempt));
-    dispatch(attemptSettled({ outcome, at: now() }));
+    dispatch(attemptSettled({ transactionId, outcome, at: now() }));
   };

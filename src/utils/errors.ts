@@ -6,5 +6,6 @@ export const MESSAGES = {
     'We lost the connection while talking to the bank. Your card was not charged; you can retry.',
   timeout: 'The bank took too long to respond, so we stopped waiting. You can safely retry.',
   unexpected: 'Something went wrong on our side. Please try again.',
+  interrupted: 'The page was closed or refreshed before the bank replied.',
   finalFailure: 'This payment could not be completed after 3 attempts. Start a new payment to try again.',
 } as const;
